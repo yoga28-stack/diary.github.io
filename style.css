@@ -1,0 +1,261 @@
+/* ===============================
+   GLOBAL - NIGHT MODE (SMOOTH)
+================================= */
+
+html {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(to bottom, #0f1020 0%, #111428 40%, #0a0d1a 100%);
+    background-attachment: fixed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Georgia', serif;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* ===============================
+   MOON (RESPONSIVE)
+================================= */
+
+body::before {
+    content: "";
+    position: fixed;
+    top: 8vh;
+    right: 8vw;
+    width: clamp(80px, 18vw, 200px);
+    height: clamp(80px, 18vw, 200px);
+    background: radial-gradient(circle at 30% 30%,
+        #ffffff 0%,
+        #f2f2f2 35%,
+        #dcdcdc 60%,
+        #bfbfbf 80%,
+        #999999 100%);
+    border-radius: 50%;
+    box-shadow:
+        0 0 40px rgba(255,255,255,0.9),
+        0 0 80px rgba(255,255,255,0.4),
+        0 0 120px rgba(255,255,255,0.2);
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* ===============================
+   BOOK WRAPPER
+================================= */
+
+.book-wrapper {
+    perspective: 2500px;
+    position: relative;
+    z-index: 5;
+}
+
+/* FLUID SIZE BOOK */
+.book {
+    position: relative;
+    width: clamp(220px, 42vw, 380px);
+    height: clamp(330px, 65vw, 540px);
+    transform-style: preserve-3d;
+}
+
+/* ===============================
+   PAPER
+================================= */
+
+.paper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    transform-origin: left;
+    transform-style: preserve-3d;
+    transition: transform 1.5s ease;
+}
+
+/* DEPTH STACK */
+.paper:nth-child(1){ z-index: 5; }
+.paper:nth-child(2){ z-index: 4; }
+.paper:nth-child(3){ z-index: 3; }
+.paper:nth-child(4){ z-index: 2; }
+.paper:nth-child(5){ z-index: 1; }
+
+/* ===============================
+   PAGE SIDES
+================================= */
+
+.front,
+.back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #fff;
+    backface-visibility: hidden;
+    border-radius: 8px;
+    box-shadow:
+        0 15px 40px rgba(0,0,0,0.35),
+        inset 0 0 40px rgba(0,0,0,0.05);
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+.front:not(.cover-front),
+.back:not(.cover-back) {
+    padding: clamp(10px, 2vw, 20px);
+}
+
+.back {
+    transform: rotateY(180deg);
+}
+
+/* ===============================
+   COVER
+================================= */
+
+.cover-front,
+.cover-back {
+    padding: 0;
+    overflow: hidden;
+}
+
+.cover-front img,
+.cover-back img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.cover-front::after,
+.cover-back::after {
+    display: none;
+}
+
+/* EDGE SHADOW */
+.front::after,
+.back::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    width: 12px;
+    height: 100%;
+    background: linear-gradient(to left, rgba(0,0,0,0.15), transparent);
+}
+
+/* ===============================
+   POLAROID FRAME
+================================= */
+
+.polaroid-frame {
+    background: linear-gradient(145deg, #7fb8ad, #6aa89d);
+    padding: clamp(6px, 1.5vw, 10px);
+    border-radius: 12px;
+    box-shadow: 8px 12px 20px rgba(0,0,0,0.25);
+    position: relative;
+    display: flex;
+}
+
+.polaroid-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+/* Selotip */
+.polaroid-frame::after {
+    content: "";
+    position: absolute;
+    top: -10px;
+    right: 15px;
+    width: clamp(40px, 10vw, 60px);
+    height: 16px;
+    background: #f5e6c8;
+    transform: rotate(12deg);
+    border-radius: 3px;
+    box-shadow: 2px 2px 6px rgba(0,0,0,0.2);
+}
+
+/* ===============================
+   GRID RESPONSIVE
+================================= */
+
+.grid-photo {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: clamp(8px, 2vw, 15px);
+}
+
+.grid-photo .polaroid-frame {
+    height: clamp(100px, 18vw, 150px);
+}
+
+/* ===============================
+   FULL PHOTO MODE
+================================= */
+
+.full-photo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+}
+
+.full-photo .polaroid-frame {
+    width: 85%;
+    height: 75%;
+}
+
+/* ===============================
+   ROMANTIC TEXT RESPONSIVE
+================================= */
+
+.romantic-text {
+    margin-top: 12px;
+    text-align: center;
+    font-style: italic;
+    font-size: clamp(12px, 2.5vw, 15px);
+    color: #bbb;
+}
+
+/* ===============================
+   SNOW BACKGROUND
+================================= */
+
+.snow-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 2;
+}
+
+.snowflake {
+    position: absolute;
+    top: -10px;
+    width: 6px;
+    height: 6px;
+    background: white;
+    border-radius: 50%;
+    opacity: 0.85;
+    filter: blur(1px);
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(0) translateX(0);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(110vh) translateX(40px);
+        opacity: 0;
+    }
+}
